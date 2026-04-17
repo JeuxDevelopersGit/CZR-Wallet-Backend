@@ -49,3 +49,25 @@ exports.importWallet = async (req, res) => {
         res.status(500).json({ error: err.message });
     }
 };
+
+exports.getBalance = async (req, res) => {
+    const { chain, address } = req.params;
+
+    try {
+        const balance = await walletService.getBalance(chain, address);
+        res.json({ chain, address, balance });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+};
+
+exports.getTokenBalance = async (req, res) => {
+    const { chain, address, tokenAddress } = req.params;
+
+    try {
+        const balance = await walletService.getTokenBalance(chain, address, tokenAddress);
+        res.json({ chain, address, tokenAddress, balance });
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+};
